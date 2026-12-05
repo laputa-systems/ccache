@@ -21,9 +21,12 @@ OWNED_TOOLS_PATH := $(shell printf '%s\n' "$$PATH" | tr ':' '\n' | grep -F '$(OW
 test:
 	ci/build
 
+# The musl toolchain image's clang++.cfg ends with --unwindlib=none, so C++
+# exception support needs libunwind requested explicitly.
 .PHONY: test-ci
 test-ci:
 	docker run --rm --init -v "$(CURDIR):/src:ro" -v "$(OWNED_TOOLS_DIR):$(OWNED_TOOLS_DIR):ro" \
 	  --tmpfs /builddir:rw,exec -w /builddir -e OWNED_TOOLS_PATH="$(OWNED_TOOLS_PATH)" \
 	  -e BUILDDIR=/builddir -e CCACHE_LOC=/src -e CMAKE_PARAMS="-D CMAKE_BUILD_TYPE=CI" \
+	  -e LDFLAGS=--unwindlib=libunwind \
 	  $(MUSL_TOOLCHAIN_IMAGE) sh -c 'PATH="$$OWNED_TOOLS_PATH:$$PATH" exec make -C /src test'
