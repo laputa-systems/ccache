@@ -33,19 +33,19 @@ if [[ -t 1 ]]; then
 fi
 
 green() {
-    echo -e "$ansi_boldgreen$*$ansi_reset"
+    printf '%b\n' "$ansi_boldgreen$*$ansi_reset"
 }
 
 red() {
-    echo -e "$ansi_boldred$*$ansi_reset"
+    printf '%b\n' "$ansi_boldred$*$ansi_reset"
 }
 
 yellow() {
-    echo -e "$ansi_boldyellow$*$ansi_reset"
+    printf '%b\n' "$ansi_boldyellow$*$ansi_reset"
 }
 
 bold() {
-    echo -e "$ansi_bold$*$ansi_reset"
+    printf '%b\n' "$ansi_bold$*$ansi_reset"
 }
 
 test_failed_internal() {

@@ -15,7 +15,7 @@ expect_on_level() {
     )
     for file in "${files[@]}"; do
         slashes=$(echo $file | sed -E -e 's!.*\.ccache/!!' -e 's![^/]*$!!' -e 's![^/]!!g')
-        actual_level=$(echo -n "$slashes" | wc -c)
+        actual_level=$(printf '%s' "$slashes" | wc -c)
         if [ "$actual_level" -ne "$expected_level" ]; then
             test_failed "file on level $actual_level, expected level $expected_level: $file"
         fi
