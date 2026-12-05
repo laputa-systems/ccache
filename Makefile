@@ -2,7 +2,7 @@
 
 .PHONY: help
 help:
-	@printf '%s\n' 'make clean: remove local build outputs'
+	@printf '%s\n' 'make test: build and run the test suite with ci/build' 'make clean: remove local build outputs'
 
 .PHONY: clean
 clean:
@@ -12,3 +12,7 @@ clean:
 	  fi; \
 	done
 	rm -rf -- ./build
+
+.PHONY: test
+test:
+	ci/build
