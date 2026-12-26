@@ -16,13 +16,18 @@ Procedure: https://github.com/joshuarli/usr/blob/main/dotfiles/base/.agents/inst
     # -------------------------------------------------------------------------
     TEST "Footer ends the primary help exactly once"
 
-    local flag
+    local flag actual_footer
     for flag in -h --help; do
         $CCACHE $flag >help.out 2>help.err
         if [ -s help.err ]; then
             test_failed "$flag wrote to stderr: $(cat help.err)"
         fi
-        if [ "$(tail -n 6 help.out)" != "$footer" ]; then
+        actual_footer=$(tail -n 6 help.out)
+        if $HOST_OS_WINDOWS || $HOST_OS_CYGWIN; then
+            actual_footer=${actual_footer//$'\r\n'/$'\n'}
+            actual_footer=${actual_footer%$'\r'}
+        fi
+        if [ "$actual_footer" != "$footer" ]; then
             test_failed "$flag output does not end with the footer: $(tail -n 8 help.out)"
         fi
         if [ "$(grep -c 'Maintained by Joshua Li:' help.out)" -ne 1 ]; then
